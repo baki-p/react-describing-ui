@@ -1,9 +1,4 @@
-const task = {
-  title:	'牛乳を買う',
-  status:	'未着手',
-  iconUrl:	'/favicon.svg',
-  dueDate:	new Date()
-};
+import Card from './Card.jsx';
 
 function formatDate(date) {
   return new Intl.DateTimeFormat(
@@ -15,26 +10,26 @@ function formatDate(date) {
   ).format(date)
 }
 
-export default function TaskCard() {
+export default function TaskCard({ title, status = "未着手", iconUrl = "/favicon.svg", dueDate }) {
   return (
-    <>
+    <Card>
       <h2
         className="task-title"
         style={{
           color: 'orange'
         }}
       >
-        {task.title}
+        {title}
       </h2>
       <img
-        src={task.iconUrl}
+        src={iconUrl}
         alt=""
         className="task-icon"
       />
       <p className="task-status" data-status="todo">
-        {task.status}<br />
-        期限：{formatDate(task.dueDate)}
+        {status ?? '未着手'}<br />
+        期限：{formatDate(dueDate)}
       </p>
-    </>
+    </Card>
   );
 }

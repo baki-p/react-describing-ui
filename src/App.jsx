@@ -1,25 +1,23 @@
-const person = {
-  name: 'George',
-  theme: {
-    backgroundColor: 'black',
-    color: 'pink'
-  }
-};
+import Avatar from './Avatar.jsx';
+
+function Card({ children}) {
+  return (
+    <div className="">
+      {children}
+    </div>
+  );
+}
 
 export default function TodoList() {
   return (
-    <div style={person.theme}>
-      <h1>{person.name}'s Todos</h1>
-      <img
-        className="avatar"
-        src="https://react.dev/images/docs/scientists/7vQD0fPs.jpg"
-        alt="George"
+    <Card>
+      <Avatar
+        size={100}
+        person={{
+          name: 'Katsuko Saruhashi',
+          imageId: 'YfeOqp2'
+        }}
       />
-      <ul>
-        <li>Improve the videophone</li>
-        <li>Prepare aeronautics lectures</li>
-        <li>Work on the alcohol-fuelled engine</li>
-      </ul>
-    </div>
+    </Card>
   );
 }
