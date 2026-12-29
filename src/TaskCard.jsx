@@ -1,3 +1,5 @@
+import Card from './Card.jsx';
+
 function formatDate(date) {
   return new Intl.DateTimeFormat(
     "ja-JP",
@@ -10,7 +12,7 @@ function formatDate(date) {
 
 export default function TaskCard({ title, status = "未着手", iconUrl = "/favicon.svg", dueDate }) {
   return (
-    <>
+    <Card>
       <h2
         className="task-title"
         style={{
@@ -25,9 +27,9 @@ export default function TaskCard({ title, status = "未着手", iconUrl = "/favi
         className="task-icon"
       />
       <p className="task-status" data-status="todo">
-        {status}<br />
+        {status ?? '未着手'}<br />
         期限：{formatDate(dueDate)}
       </p>
-    </>
+    </Card>
   );
 }

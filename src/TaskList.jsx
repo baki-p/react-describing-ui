@@ -1,8 +1,12 @@
 import TaskCard from './TaskCard.jsx';
+import Card from './Card.jsx';
 
 export default function TaskList() {
   return (
     <>
+      <Card>
+        <p>全3件のタスク</p>
+      </Card>
       <TaskCard
         title="牛乳を買う"
         iconUrl="/favicon.svg"
