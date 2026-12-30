@@ -10,16 +10,16 @@ function formatDate(date) {
   ).format(date)
 }
 
-export default function TaskCard({ title, status = "未着手", iconUrl = "/favicon.svg", dueDate }) {
+export default function TaskCard({ title, status = "未着手", iconUrl = "/favicon.svg", dueDate, commentCount }) {
   return (
     <Card>
       <h2
         className="task-title"
         style={{
-          color: 'orange'
+          color: status === '完了' ? 'gray': 'orange'
         }}
       >
-        {title}
+        {status === '完了' && '✅ '}{title}
       </h2>
       <img
         src={iconUrl}
@@ -30,6 +30,9 @@ export default function TaskCard({ title, status = "未着手", iconUrl = "/favi
         {status ?? '未着手'}<br />
         期限：{formatDate(dueDate)}
       </p>
+      {1 <= commentCount && (
+        <p>コメント：{commentCount}件</p>
+      )}
     </Card>
   );
 }
