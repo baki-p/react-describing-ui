@@ -11,6 +11,22 @@ function formatDate(date) {
 }
 
 export default function TaskCard({ title, status = "未着手", iconUrl = "/favicon.svg", dueDate, commentCount }) {
+  let statusMessage;
+
+  if (status === '完了') {
+    statusMessage = (
+      <p>お疲れさまでした！</p>
+    );
+  } else if (status === '進行中') {
+    statusMessage = (
+      <p><strong>作業中です</strong></p>
+    );
+  } else {
+    statusMessage = (
+      <p>まだ始めていません</p>
+    );
+  }
+
   return (
     <Card>
       <h2
@@ -30,6 +46,7 @@ export default function TaskCard({ title, status = "未着手", iconUrl = "/favi
         {status ?? '未着手'}<br />
         期限：{formatDate(dueDate)}
       </p>
+      {statusMessage}
       {1 <= commentCount && (
         <p>コメント：{commentCount}件</p>
       )}

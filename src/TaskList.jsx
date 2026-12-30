@@ -11,7 +11,7 @@ export default function TaskList() {
         title="牛乳を買う"
         iconUrl="/favicon.svg"
         dueDate={new Date(2026, 11, 27)}
-        commentCount={5}
+        commentCount={0}
       />
       <TaskCard
         title="部屋を掃除する"
